@@ -1,0 +1,6 @@
+{
+  "name": "reel-remix",
+  "version": "0.2.0",
+  "description": "인스타 릴스 링크만 주면 같은 스타일(자막·컷·음악)의 새 영상을 만들어 줍니다.",
+  "author": {"name": "Roy-wonji"}
+}

@@ -1,18 +1,60 @@
-# video-skill
+# 🎬 reel-remix — 릴스 링크만 주면 비슷한 영상을 만들어 줘요
 
-릴스/쇼츠 레퍼런스를 분석해 같은 형식의 새 영상을 만드는 Claude Code 스킬.
+인스타 릴스 링크를 주면 **자막 스타일 · 컷 속도 · 음악 분위기**를 보고
+내 주제로 새 영상(세로 9:16)을 만들어 줍니다.
 
-## 설치
-```bash
-git clone <this-repo> && cp -r video-skill/skills/video-skill ~/.claude/skills/
+---
+
+## 1️⃣ 설치 (딱 2줄, 한 번만)
+
+**Claude Code**를 열고 아래 두 줄을 **한 줄씩** 붙여넣고 엔터!
+
 ```
-Claude Code에서 `이 릴스 기반으로 영상 만들어줘 <URL>` 또는 `/video-skill`.
+/plugin marketplace add Roy-wonji/video-skill
+```
+```
+/plugin install reel-remix@video-skill
+```
 
-## 구성
-- `scripts/analyze_reel.sh` 릴스 1개 분석 (컷, 프레임, 오디오, 자막)
-- `scripts/fetch_profile.sh` 계정 전체 릴스 일괄 수집/분석 (cookies.txt 권장)
-- `scripts/render_video.py` scenes.json → mp4 (ffmpeg)
-- `style_presets.json` 분석으로 얻은 스타일 프리셋
-- Actions 탭 → render-video 로 GitHub에서 바로 렌더
+끝! (설치 중에 뭘 묻는 것 같으면 그냥 엔터/Yes)
 
-필요: ffmpeg, python3, yt-dlp. 원본 영상은 분석용이며 결과물에 재사용하지 않는다.
+> Claude Code가 아직 없나요? → https://claude.com/claude-code 에서 설치하세요.
+
+---
+
+## 2️⃣ 사용법 (이것만 하면 돼요)
+
+Claude Code에 이렇게 입력하세요:
+
+```
+/make-video 릴스링크붙여넣기 주제는 "미용실 꿀팁"
+```
+
+예시:
+```
+/make-video https://www.instagram.com/reel/DdJWvGGpkJ7/ 주제는 "앞머리 관리법"
+```
+
+그러면 Claude가 알아서
+1. 릴스를 내려받아 분석하고
+2. 필요한 프로그램도 설치하고
+3. 영상을 만들어서
+4. **파일 위치를 알려 줍니다** ✅
+
+사진이나 음악 파일이 있으면 같이 알려 주세요. 없으면 알아서 만들어요.
+
+---
+
+## ❓ 자주 묻는 질문
+
+**링크가 안 열린다고 해요**
+→ 인스타는 로그인이 필요할 수 있어요. 릴스를 휴대폰으로 저장해서 **영상 파일을 끌어다 놓고** "이 영상처럼 만들어줘"라고 하세요.
+
+**원본 영상이랑 똑같이 만들어 주나요?**
+→ 아니요. 스타일(형식)만 참고하고 내용은 새로 만들어요. 원본 영상·음악은 쓰지 않아요.
+
+**음악은요?**
+→ 원본 음악의 빠르기(BPM)만 참고해요. 음악 파일을 주시면 그걸 깔아 드려요.
+
+**업데이트는?**
+→ `/plugin marketplace update video-skill`
