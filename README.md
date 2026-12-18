@@ -18,6 +18,29 @@
 
 끝! (설치 중에 뭘 묻는 것 같으면 그냥 엔터/Yes)
 
+### 🔄 자동 업데이트 켜기 (한 번만)
+새 기능이 올라오면 저절로 받아지게 해 두세요.
+
+```
+/plugin
+```
+→ **Marketplaces** 탭 → **video-skill** 선택 → **Enable auto-update** 켜기
+
+> 직접 만든 마켓플레이스는 Claude Code가 기본으로 자동 업데이트를 꺼 둬요. 위처럼 한 번만 켜면 이후엔 Claude Code를 켤 때 알아서 최신 버전으로 바뀝니다.
+>
+> 메뉴 대신 설정 파일로 하고 싶다면 `~/.claude/settings.json`에 아래를 넣어도 돼요(설치까지 한 번에 됨).
+> ```json
+> {
+>   "extraKnownMarketplaces": {
+>     "video-skill": {
+>       "source": { "source": "github", "repo": "Roy-wonji/video-skill" },
+>       "autoUpdate": true
+>     }
+>   },
+>   "enabledPlugins": { "reel-remix@video-skill": true }
+> }
+> ```
+
 > Claude Code가 아직 없나요? → https://claude.com/claude-code 에서 설치하세요.
 
 ---
@@ -81,4 +104,4 @@ Claude Code에 이렇게 입력하세요:
 → 원본 음악의 빠르기(BPM)만 참고해요. 음악 파일을 주시면 그걸 깔아 드려요.
 
 **업데이트는?**
-→ `/plugin marketplace update video-skill`
+→ 위의 자동 업데이트를 켰다면 따로 할 일 없어요. 지금 바로 받고 싶으면 `/plugin marketplace update video-skill`
