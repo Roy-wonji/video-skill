@@ -7,6 +7,6 @@
    {"t":[3,22],"role":"body","note":"정면 토킹헤드, 말 속도에 맞춘 짧은 자막, 하드 컷"},
    {"t":[22,26],"role":"cta","note":"마무리 한마디"}],
   "caption": {"size":72,"color":"#FFFFFF","stroke":"#000000","position":"lower-middle (y≈62%)"},
-  "transitions": "hard cut"
+  "transitions": "hard cut", "audio": {"bpm": 104, "loudness_mean_db": -16.6, "note": "음량 일정, 저음 우세 -> BGM+목소리 믹스 추정"}
  }
 }

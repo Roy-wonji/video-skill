@@ -26,3 +26,4 @@ if command -v whisper >/dev/null; then
     && mv "$OUT/audio.txt" "$OUT/transcript.txt" || true
 fi
 echo "done: $OUT (frames: $(ls "$OUT/frames" | wc -l), cuts: $(wc -l < "$OUT/scenes.txt"))"
+python3 "$(dirname "$0")/analyze_audio.py" "$OUT/audio.wav" "$OUT/audio.json" || true

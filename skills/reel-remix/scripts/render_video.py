@@ -45,9 +45,19 @@ def main(path):
     lst = f"{tmp}/list.txt"; open(lst,"w").write("".join(f"file '{p}'\n" for p in parts))
     out = os.path.join(base, cfg.get("out","out.mp4")); joined = f"{tmp}/joined.mp4"
     subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",lst,"-c","copy",joined], check=True)
-    if cfg.get("audio") and os.path.exists(os.path.join(base,cfg["audio"])):
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",os.path.join(base,cfg["audio"]),
-                        "-shortest","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac",out], check=True)
+    a = cfg.get("audio")
+    if a and os.path.exists(os.path.join(base, a)):
+        vol = cfg.get("audio_volume", 0.35); total = sum(float(x["duration"]) for x in cfg["scenes"])
+        af = f"volume={vol},afade=t=in:d=0.5,afade=t=out:st={max(total-1.2,0)}:d=1.2"
+        vo = cfg.get("voiceover")  # 선택: 내레이션 파일, BGM을 자동으로 낮춤(ducking)
+        if vo and os.path.exists(os.path.join(base, vo)):
+            fc = f"[1:a]{af}[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8[d];[d][v2]amix=inputs=2:normalize=0[a]"
+            cmd = ["ffmpeg","-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",os.path.join(base,a),"-i",os.path.join(base,vo),
+                   "-filter_complex",fc,"-map","0:v","-map","[a]","-t",str(total),"-c:v","copy","-c:a","aac",out]
+        else:
+            cmd = ["ffmpeg","-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",os.path.join(base,a),"-af",af,
+                   "-t",str(total),"-map","0:v","-map","1:a","-c:v","copy","-c:a","aac",out]
+        subprocess.run(cmd, check=True)
     else:
         os.replace(joined, out)
     print("rendered", out)

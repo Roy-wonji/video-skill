@@ -24,7 +24,8 @@ bash scripts/analyze_reel.sh <URL_or_file> <workdir>
 - `info.json` 길이/해상도/fps
 - `scenes.txt` 컷 전환 시각
 - `frames/` 컷별 대표 프레임 → **직접 Read로 열어 보고** 화면 구성, 자막 위치/폰트 느낌, 색감 파악
-- `audio.wav`, 가능하면 `transcript.txt`(whisper 설치 시)
+- `audio.wav`, `audio.json`(BPM, 비트 시각, 구간별 음량) → 컷 전환을 비트에 맞추고 BGM 음량 곡선 참고
+- 가능하면 `transcript.txt`(whisper 설치 시)
 
 다운로드가 막히면(로그인 필요, 호스트 차단) 사용자에게 파일 업로드를 요청한다.
 
@@ -55,7 +56,7 @@ bash scripts/fetch_profile.sh <username> <outdir> [cookies.txt]
 ```json
 {"scenes":[{"text":"왜 아무도 말 안 해줄까?","duration":2.0,"bg":"#111111"},
            {"text":"핵심 1","duration":3.5,"media":"assets/a.jpg","zoom":true}],
- "style":"style.json","audio":"assets/bgm.mp3","out":"out.mp4"}
+ "style":"style.json","audio":"assets/bgm.mp3","audio_volume":0.35,"voiceover":"assets/vo.mp3","out":"out.mp4"}
 ```
 자막은 한 화면 2줄·줄당 12자 내외로 짧게. 훅은 첫 1.5초 안에.
 
@@ -69,6 +70,10 @@ ffmpeg만으로 렌더(이미지 켄번스 줌, 배경색, 자막 번인, BGM �
 - 결과 mp4에서 `ffmpeg -ss N -frames:v 1`로 프레임 3~4장 추출해 Read로 확인 (자막 잘림, 폰트 깨짐, 안전영역).
 - 길이/해상도 `ffprobe`로 확인.
 - 문제 있으면 scenes.json 수정 후 재렌더. 결과 경로를 사용자에게 전달.
+
+## 음악
+- 레퍼런스 음원은 쓰지 않는다. BPM이 비슷한(±10) 무료/보유 음원을 `audio`로 지정하고 컷 길이를 `beat_times` 간격에 맞춘다.
+- `voiceover`를 주면 BGM이 목소리 구간에서 자동으로 줄어든다(ducking). 없으면 BGM만 `audio_volume`으로 깔린다.
 
 ## 주의
 - 저작권: 원본 영상/음악/인물을 결과물에 쓰지 않는다. BGM은 사용자가 가진 음원이나 무료 음원만.
