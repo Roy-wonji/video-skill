@@ -1,0 +1,5 @@
+{"scenes":[
+ {"text":"잘생긴 사람 머리 하는 거요?","duration":2.5,"bg":"#1a1a1a"},
+ {"text":"괜찮을까요?","duration":2.5,"bg":"#2b2b2b"},
+ {"text":"일단 이렇게 해보세요","duration":3,"bg":"#FFD400"}],
+ "out":"out.mp4"}

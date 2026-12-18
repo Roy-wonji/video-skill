@@ -1,0 +1,75 @@
+---
+name: reel-to-video
+description: 인스타그램 릴스/쇼츠/틱톡 같은 레퍼런스 영상 URL이나 파일을 분석해서 같은 구조·리듬·자막 스타일의 새 영상(9:16 mp4)을 만들어 준다. "이 릴스 같은 영상 만들어줘", "레퍼런스 영상 기반으로 제작" 같은 요청에 사용.
+---
+
+# reel-to-video
+
+레퍼런스 릴스를 **복제**하지 않고, 구조(훅 → 전개 → 마무리), 컷 리듬, 자막 스타일, 길이를 뽑아 사용자의 주제/소재로 **새 영상**을 만든다.
+원본 영상·음원·얼굴·로고를 그대로 재사용하지 않는다. 재사용 가능한 것은 "형식"뿐이다.
+
+## 워크플로
+
+### 1. 입력 확인
+- 레퍼런스: URL 또는 로컬 파일
+- 새 영상의 주제/메시지, 사용할 소재(이미지·클립, 없으면 텍스트+배경 위주), 언어, 목표 길이
+- 부족하면 한 번에 묶어서 질문. 답이 없으면 기본값(한국어, 9:16, 15~30초)으로 진행.
+
+### 2. 레퍼런스 분석
+```bash
+bash scripts/analyze_reel.sh <URL_or_file> <workdir>
+```
+산출물(`<workdir>`):
+- `ref.mp4` 원본(분석 전용, 최종 결과물에 넣지 않음)
+- `info.json` 길이/해상도/fps
+- `scenes.txt` 컷 전환 시각
+- `frames/` 컷별 대표 프레임 → **직접 Read로 열어 보고** 화면 구성, 자막 위치/폰트 느낌, 색감 파악
+- `audio.wav`, 가능하면 `transcript.txt`(whisper 설치 시)
+
+다운로드가 막히면(로그인 필요, 호스트 차단) 사용자에게 파일 업로드를 요청한다.
+
+### 2-b. 계정 단위 일괄 분석
+```bash
+bash scripts/fetch_profile.sh <username> <outdir> [cookies.txt]
+```
+여러 릴스의 공통 패턴(길이, 훅 문형, 자막 위치)을 모아 `style.json`을 만든다. 비로그인은 429가 나므로 로그인 쿠키 파일을 쓴다. 프리셋은 `style_presets.json` 참고.
+
+### 3. 스타일 시트 작성 (`<workdir>/style.json`)
+분석 결과를 아래 형태로 정리하고 사용자에게 한 번 보여 준다.
+```json
+{
+  "duration": 20, "aspect": "9:16", "fps": 30,
+  "structure": [
+    {"t": [0,2],  "role": "hook",   "note": "큰 질문형 자막"},
+    {"t": [2,15], "role": "body",   "note": "컷 3~4초, 자막 하단 중앙"},
+    {"t": [15,20],"role": "cta",    "note": "팔로우 유도"}
+  ],
+  "caption": {"font": "NanumSquareBold", "size": 64, "color": "#FFFFFF", "stroke": "#000000", "position": "bottom-center"},
+  "palette": ["#111111", "#FFD400"],
+  "transitions": "hard cut"
+}
+```
+
+### 4. 스크립트/장면 설계 (`<workdir>/scenes.json`)
+`structure`에 맞춰 새 주제로 장면을 쓴다. 각 장면: `text`(자막), `duration`, `media`(이미지/클립 경로, 없으면 `bg` 색/그라디언트), `zoom`(옵션).
+```json
+{"scenes":[{"text":"왜 아무도 말 안 해줄까?","duration":2.0,"bg":"#111111"},
+           {"text":"핵심 1","duration":3.5,"media":"assets/a.jpg","zoom":true}],
+ "style":"style.json","audio":"assets/bgm.mp3","out":"out.mp4"}
+```
+자막은 한 화면 2줄·줄당 12자 내외로 짧게. 훅은 첫 1.5초 안에.
+
+### 5. 렌더
+```bash
+python3 scripts/render_video.py <workdir>/scenes.json
+```
+ffmpeg만으로 렌더(이미지 켄번스 줌, 배경색, 자막 번인, BGM 믹스). 한글 폰트는 자동 탐색(Noto/Nanum), 없으면 `fc-list :lang=ko` 확인 후 설치.
+
+### 6. 검수
+- 결과 mp4에서 `ffmpeg -ss N -frames:v 1`로 프레임 3~4장 추출해 Read로 확인 (자막 잘림, 폰트 깨짐, 안전영역).
+- 길이/해상도 `ffprobe`로 확인.
+- 문제 있으면 scenes.json 수정 후 재렌더. 결과 경로를 사용자에게 전달.
+
+## 주의
+- 저작권: 원본 영상/음악/인물을 결과물에 쓰지 않는다. BGM은 사용자가 가진 음원이나 무료 음원만.
+- 인스타 게시용 최종 업로드는 사용자가 직접 한다.

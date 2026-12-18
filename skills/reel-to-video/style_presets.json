@@ -1,0 +1,12 @@
+{
+ "talking-head-caption": {
+  "_source": "fb.awon 릴스 분석 (토킹헤드 + 큰 자막)",
+  "duration": 26, "aspect": "9:16", "fps": 30,
+  "structure": [
+   {"t":[0,3],"role":"hook","note":"질문형 자막 ('~하는거요?')"},
+   {"t":[3,22],"role":"body","note":"정면 토킹헤드, 말 속도에 맞춘 짧은 자막, 하드 컷"},
+   {"t":[22,26],"role":"cta","note":"마무리 한마디"}],
+  "caption": {"size":72,"color":"#FFFFFF","stroke":"#000000","position":"lower-middle (y≈62%)"},
+  "transitions": "hard cut"
+ }
+}

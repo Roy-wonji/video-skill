@@ -1,0 +1,14 @@
+name: render-video
+on:
+  workflow_dispatch:
+    inputs:
+      scenes: {description: "scenes.json 경로", default: "examples/scenes.json"}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-nanum
+      - run: python3 skills/reel-to-video/scripts/render_video.py "${{ inputs.scenes }}"
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: "**/out.mp4"}
