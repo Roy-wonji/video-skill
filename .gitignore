@@ -2,3 +2,5 @@ out.mp4
 *.mp4
 ref*/
 *.zip
+templates/clips/
+__pycache__/

@@ -1,0 +1,42 @@
+{
+ "_설명": "비포/애프터 변신 (preset: before-after). clips/ 폴더에 내 영상 4~5개를 넣고 파일 이름만 맞추세요.",
+ "out": "out.mp4",
+ "transition": "cut",
+ "scenes": [
+  {
+   "media": "clips/before.mp4",
+   "duration": 2.5,
+   "cap": "hook",
+   "text": "💕연말 모임",
+   "y": 0.7
+  },
+  {
+   "media": "clips/before.mp4",
+   "start": 2.5,
+   "duration": 3,
+   "text": "깔끔하게 해주세요",
+   "y": 0.7
+  },
+  {
+   "media": "clips/talk.mp4",
+   "duration": 2.5,
+   "cap": "serif",
+   "text": "제대로 바꿔 드릴게요",
+   "y": 0.7
+  },
+  {
+   "media": "clips/style.mp4",
+   "duration": 3
+  },
+  {
+   "media": "clips/after1.mp4",
+   "duration": 4
+  },
+  {
+   "media": "clips/after2.mp4",
+   "duration": 5,
+   "speed": 0.6,
+   "transition": "fade"
+  }
+ ]
+}

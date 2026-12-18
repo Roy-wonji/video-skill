@@ -76,8 +76,13 @@ ffmpeg만으로 렌더(이미지 켄번스 줌, 배경색, 자막 번인, BGM �
 - 길이/해상도 `ffprobe`로 확인.
 - 문제 있으면 scenes.json 수정 후 재렌더. 결과 경로를 사용자에게 전달.
 
+## 템플릿 (templates/)
+`story_customer.json`, `story_values.json`(원테이크+자막), `consult_process.json`, `before_after.json`(여러 클립), `tips_motion.json`(촬영 없이). 사용자의 클립을 `clips/`에 넣고 파일명·자막·길이만 바꿔 렌더.
+이모지는 영상 자막에서 자동으로 빠지고 하트류는 ♥로 바뀐다.
+
 ## 프리셋 고르기
 - `fb.awon`: 디자이너 본인 토킹헤드 스토리텔링
+- `fb.awon-process`: 상담 → 시술 과정 설명 → 결과 공개 (결과를 맨 앞에 1~2초 먼저 보여주고 루프)
 - `before-after`: 손님 비포/애프터 변신 (대화 훅 → 하드 컷 → 자막 없는 애프터 공개)
 - `talking-head-caption`: 일반 토킹헤드
 사용자가 비포/애프터 클립을 주면 `media`로 순서대로 넣고, 애프터 구간은 `text`를 비운다.

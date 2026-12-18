@@ -1,0 +1,49 @@
+{
+ "_설명": "손님 이야기 편 (preset: fb.awon A). clips/talk.mp4 원테이크 하나 위에 자막만 시간대별로 얹습니다. 목소리는 그대로 유지. 말 속도에 맞게 duration 조절.",
+ "out": "out.mp4",
+ "base_media": "clips/talk.mp4",
+ "cap": "bold",
+ "y": 0.66,
+ "audio": "",
+ "audio_volume": 0.15,
+ "_audio_팁": "잔잔한 음악 파일 경로를 audio에 넣으면 목소리 아래에 낮게 깔림. 비워두면 목소리만",
+ "captions": [
+  {
+   "text": "처음 오시는 분들이 제일 많이 하는 말이",
+   "duration": 2.0
+  },
+  {
+   "text": "\" 저 원래 머리 아무거나 해요 \"",
+   "duration": 2.0,
+   "cap": "bold"
+  },
+  {
+   "text": "근데 저는 그 말이",
+   "duration": 2.0
+  },
+  {
+   "text": "제일 아까워요",
+   "duration": 2.0
+  },
+  {
+   "text": "다들 본인한테 맞는 게",
+   "duration": 2.0
+  },
+  {
+   "text": "분명히 있거든요",
+   "duration": 2.0
+  },
+  {
+   "text": "아무거나 말고",
+   "duration": 2.0
+  },
+  {
+   "text": "나한테 맞는 머리 하고 싶으면",
+   "duration": 2.0
+  },
+  {
+   "text": "저한테 한번 꼭 와 보세요 💗",
+   "duration": 2.0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "out": "out.mp4",
+ "scenes": [
+  {
+   "text": "샴푸 이렇게 하면\n머리 다 상해요?",
+   "colors": [
+    "#ff9a9e",
+    "#fad0c4"
+   ],
+   "duration": 2.308,
+   "accent": "#ffffff"
+  },
+  {
+   "num": "01",
+   "text": "샴푸 전에\n미온수로 먼저 헹구기",
+   "colors": [
+    "#a18cd1",
+    "#fbc2eb"
+   ],
+   "duration": 4.616
+  },
+  {
+   "num": "02",
+   "text": "거품은 손에서\n충분히 내서 바르기",
+   "colors": [
+    "#84fab0",
+    "#8fd3f4"
+   ],
+   "duration": 4.616,
+   "accent": "#ffffff"
+  },
+  {
+   "num": "03",
+   "text": "두피만 문지르고\n끝은 흘려보내기",
+   "colors": [
+    "#f6d365",
+    "#fda085"
+   ],
+   "duration": 4.616,
+   "accent": "#ffffff"
+  },
+  {
+   "num": "04",
+   "text": "마지막은\n찬물로 마무리",
+   "colors": [
+    "#4facfe",
+    "#00f2fe"
+   ],
+   "duration": 4.616,
+   "accent": "#ffffff"
+  },
+  {
+   "text": "오늘부터\n해보세요!",
+   "colors": [
+    "#ff9a9e",
+    "#fecfef"
+   ],
+   "duration": 4.616,
+   "accent": "#ffffff"
+  }
+ ],
+ "_설명": "촬영 없이 만드는 팁 영상 (그라데이션 배경 + 번호)"
+}

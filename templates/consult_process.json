@@ -1,0 +1,71 @@
+{
+ "_설명": "상담 → 과정 → 결과 (preset: fb.awon-process). clips/ 에 result_tilt, consult, cut1~3, finish, result 영상을 넣으세요.",
+ "out": "out.mp4",
+ "transition": "cut",
+ "scenes": [
+  {
+   "media": "clips/result_tilt.mp4",
+   "duration": 1.8
+  },
+  {
+   "media": "clips/consult.mp4",
+   "duration": 1.8,
+   "text": "어떤 느낌 원하세요?",
+   "y": 0.55
+  },
+  {
+   "media": "clips/consult.mp4",
+   "start": 1.8,
+   "duration": 1.8,
+   "text": "깔끔하고 단정하게요",
+   "y": 0.55
+  },
+  {
+   "media": "clips/consult.mp4",
+   "start": 3.6,
+   "duration": 2.0,
+   "text": "그럼 차분한 느낌으로",
+   "y": 0.55
+  },
+  {
+   "media": "clips/cut1.mp4",
+   "duration": 2.2,
+   "text": "출근을 일찍 하셔서",
+   "y": 0.55
+  },
+  {
+   "media": "clips/cut2.mp4",
+   "duration": 2.2,
+   "text": "손질이 쉬운 걸 원하셨던 고객님",
+   "y": 0.55
+  },
+  {
+   "media": "clips/cut3.mp4",
+   "duration": 2.4,
+   "text": "옆은 가볍게 정리하고",
+   "y": 0.55
+  },
+  {
+   "media": "clips/cut3.mp4",
+   "start": 2.4,
+   "duration": 2.4,
+   "text": "윗머리는 자연스럽게 볼륨만",
+   "y": 0.55
+  },
+  {
+   "media": "clips/finish.mp4",
+   "duration": 2.2,
+   "text": "한번 보실까요?",
+   "y": 0.55
+  },
+  {
+   "media": "clips/result.mp4",
+   "duration": 3.0
+  },
+  {
+   "media": "clips/result_tilt.mp4",
+   "start": 1.8,
+   "duration": 4.0
+  }
+ ]
+}

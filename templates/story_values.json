@@ -1,0 +1,48 @@
+{
+ "_설명": "가치관 편 (preset: fb.awon B). 얇은 자막, 원테이크, 목소리 유지.",
+ "out": "out.mp4",
+ "base_media": "clips/talk.mp4",
+ "cap": "soft",
+ "y": 0.66,
+ "audio": "",
+ "audio_volume": 0.15,
+ "_audio_팁": "잔잔한 음악 파일 경로를 audio에 넣으면 목소리 아래에 낮게 깔림. 비워두면 목소리만",
+ "captions": [
+  {
+   "text": "저는 손이 느린 디자이너였어요",
+   "duration": 2.0
+  },
+  {
+   "text": "인턴 때는 그게 너무 싫어서",
+   "duration": 2.0
+  },
+  {
+   "text": "근데 돌이켜보면",
+   "duration": 2.0
+  },
+  {
+   "text": "느렸던 덕분에",
+   "duration": 2.0
+  },
+  {
+   "text": "손님 얼굴을 더 오래 볼 수 있었어요",
+   "duration": 2.0
+  },
+  {
+   "text": "그래서 지금도",
+   "duration": 2.0
+  },
+  {
+   "text": "빨리 끝내는 것보다",
+   "duration": 2.0
+  },
+  {
+   "text": "제대로 보는 게 더 중요해요",
+   "duration": 2.0
+  },
+  {
+   "text": "그게 제가 만들고 싶은 모습이에요",
+   "duration": 2.0
+  }
+ ]
+}
