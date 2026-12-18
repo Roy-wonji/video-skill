@@ -4,7 +4,7 @@ import json, subprocess, sys, os, glob, tempfile
 
 def font():
     for pat in ["/usr/share/fonts/**/Nanum*Bold*.ttf", "/usr/share/fonts/**/NotoSansCJK*Bold*",
-                "/usr/share/fonts/**/NotoSansKR*", "/usr/share/fonts/**/*.ttf"]:
+                "/usr/share/fonts/**/NotoSansKR*", "/usr/share/fonts/**/wqy*.tt*", "/usr/share/fonts/**/*CJK*", "/usr/share/fonts/**/*.ttf"]:
         f = glob.glob(pat, recursive=True)
         if f: return f[0]
     return ""
