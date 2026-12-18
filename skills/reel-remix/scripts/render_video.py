@@ -8,14 +8,14 @@ TRANS = ["fade", "slideleft", "circleopen", "wipeup", "slideright", "fadeblack"]
 T = 0.35  # 전환 길이
 
 def font():
-    for pat in ["/usr/share/fonts/**/Nanum*Bold*.ttf", "/usr/share/fonts/**/NotoSansCJK*Bold*", "/usr/share/fonts/**/NotoSansKR*",
+    for pat in ["/usr/share/fonts/**/NanumGothicBold.ttf", "/Library/Fonts/NanumGothicBold.ttf", os.path.expanduser("~/Library/Fonts/NanumGothicBold.ttf"), "/usr/share/fonts/**/Nanum*Bold*.ttf", "/usr/share/fonts/**/NotoSansCJK*Bold*", "/usr/share/fonts/**/NotoSansKR*",
                 "/usr/share/fonts/**/wqy*.tt*", "/usr/share/fonts/**/*CJK*", "/usr/share/fonts/**/*.ttf"]:
         f = glob.glob(pat, recursive=True)
         if f: return f[0]
     return ""
 
 def serif_font():
-    for pat in ["/usr/share/fonts/**/NanumMyeongjo*Bold*.ttf", "/usr/share/fonts/**/NanumMyeongjo*.ttf", "/usr/share/fonts/**/NotoSerifCJK*", "/usr/share/fonts/**/NotoSerifKR*"]:
+    for pat in ["/usr/share/fonts/**/NanumMyeongjo*Bold*.ttf", os.path.expanduser("~/Library/Fonts/NanumMyeongjoBold.ttf"), "/Library/Fonts/NanumMyeongjoBold.ttf", "/usr/share/fonts/**/NanumMyeongjo*.ttf", "/usr/share/fonts/**/NotoSerifCJK*", "/usr/share/fonts/**/NotoSerifKR*"]:
         f = glob.glob(pat, recursive=True)
         if f: return f[0]
     return font()

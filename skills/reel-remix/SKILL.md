@@ -80,6 +80,9 @@ ffmpeg만으로 렌더(이미지 켄번스 줌, 배경색, 자막 번인, BGM �
 `story_customer.json`, `story_values.json`(원테이크+자막), `consult_process.json`, `before_after.json`(여러 클립), `tips_motion.json`(촬영 없이). 사용자의 클립을 `clips/`에 넣고 파일명·자막·길이만 바꿔 렌더.
 이모지는 영상 자막에서 자동으로 빠지고 하트류는 ♥로 바뀐다.
 
+대본이 필요하면 `templates/scripts_examples.md`의 A~D 형식을 따라 사용자 상황에 맞게 새로 쓴다(레퍼런스 문장 복사 금지).
+렌더 전 `setup.sh`로 ffmpeg·한글 글꼴(나눔고딕/명조)을 준비한다.
+
 ## 프리셋 고르기
 - `fb.awon`: 디자이너 본인 토킹헤드 스토리텔링
 - `fb.awon-process`: 상담 → 시술 과정 설명 → 결과 공개 (결과를 맨 앞에 1~2초 먼저 보여주고 루프)
