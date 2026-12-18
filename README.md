@@ -1,12 +1,12 @@
-# reel-remix
+# video-skill
 
 릴스/쇼츠 레퍼런스를 분석해 같은 형식의 새 영상을 만드는 Claude Code 스킬.
 
 ## 설치
 ```bash
-git clone <this-repo> && cp -r reel-remix/skills/reel-remix ~/.claude/skills/
+git clone <this-repo> && cp -r video-skill/skills/video-skill ~/.claude/skills/
 ```
-Claude Code에서 `이 릴스 기반으로 영상 만들어줘 <URL>` 또는 `/reel-remix`.
+Claude Code에서 `이 릴스 기반으로 영상 만들어줘 <URL>` 또는 `/video-skill`.
 
 ## 구성
 - `scripts/analyze_reel.sh` 릴스 1개 분석 (컷, 프레임, 오디오, 자막)
