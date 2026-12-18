@@ -51,7 +51,7 @@ def main(path):
         af = f"volume={vol},afade=t=in:d=0.5,afade=t=out:st={max(total-1.2,0)}:d=1.2"
         vo = cfg.get("voiceover")  # 선택: 내레이션 파일, BGM을 자동으로 낮춤(ducking)
         if vo and os.path.exists(os.path.join(base, vo)):
-            fc = f"[1:a]{af}[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8[d];[d][v2]amix=inputs=2:normalize=0[a]"
+            fc = f"[1:a]{af}[m];[2:a]apad,asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8[d];[d][v2]amix=inputs=2:normalize=0[a]"
             cmd = ["ffmpeg","-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",os.path.join(base,a),"-i",os.path.join(base,vo),
                    "-filter_complex",fc,"-map","0:v","-map","[a]","-t",str(total),"-c:v","copy","-c:a","aac",out]
         else:
