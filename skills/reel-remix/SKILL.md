@@ -27,7 +27,11 @@ bash scripts/analyze_reel.sh <URL_or_file> <workdir>
 - `audio.wav`, `audio.json`(BPM, 비트 시각, 구간별 음량) → 컷 전환을 비트에 맞추고 BGM 음량 곡선 참고
 - 가능하면 `transcript.txt`(whisper 설치 시)
 
-다운로드가 막히면(로그인 필요, 호스트 차단) 사용자에게 파일 업로드를 요청한다.
+다운로드가 막히면(로그인 필요, 429) 사용자에게 **휴대폰 화면녹화 파일** 업로드를 요청한다.
+- 화면녹화는 보통 소리가 없다 → BPM은 무시하고, 화면의 음악 제목 표시로 분위기를 판단한다.
+- 한 녹화에 릴스가 여러 개일 수 있다 → `ffmpeg -vf fps=1/8,tile=6x2`로 시트를 만들어 구분한다.
+- 계정 프리셋(`style_presets.json`, 예: `fb.awon`)이 있으면 우선 사용한다.
+- 레퍼런스가 실제 인물 토킹헤드면, 사용자에게 직접 촬영한 영상을 받아 `media`로 쓰는 것이 품질이 가장 좋다.
 
 ### 2-b. 계정 단위 일괄 분석
 ```bash
@@ -60,7 +64,8 @@ bash scripts/fetch_profile.sh <username> <outdir> [cookies.txt]
 ```
 자막은 한 화면 2줄·줄당 12자 내외로 짧게. 훅은 첫 1.5초 안에.
 
-### 5. 렌더
+### 5. 렌더 (밤티 방지 기본값 내장)
+움직이는 그라데이션 배경, 줄별 페이드업 자막+그림자, 번호 뱃지(`num`), 장면 전환(xfade), 비네팅·그레인이 기본. 장면별 `colors:[c0,c1]`, `accent`, `num` 지정.
 ```bash
 python3 scripts/render_video.py <workdir>/scenes.json
 ```

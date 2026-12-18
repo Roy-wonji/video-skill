@@ -1,12 +1,68 @@
 {
  "talking-head-caption": {
   "_source": "fb.awon 릴스 분석 (토킹헤드 + 큰 자막)",
-  "duration": 26, "aspect": "9:16", "fps": 30,
+  "duration": 26,
+  "aspect": "9:16",
+  "fps": 30,
   "structure": [
-   {"t":[0,3],"role":"hook","note":"질문형 자막 ('~하는거요?')"},
-   {"t":[3,22],"role":"body","note":"정면 토킹헤드, 말 속도에 맞춘 짧은 자막, 하드 컷"},
-   {"t":[22,26],"role":"cta","note":"마무리 한마디"}],
-  "caption": {"size":72,"color":"#FFFFFF","stroke":"#000000","position":"lower-middle (y≈62%)"},
-  "transitions": "hard cut", "audio": {"bpm": 104, "loudness_mean_db": -16.6, "note": "음량 일정, 저음 우세 -> BGM+목소리 믹스 추정"}
+   {
+    "t": [
+     0,
+     3
+    ],
+    "role": "hook",
+    "note": "질문형 자막 ('~하는거요?')"
+   },
+   {
+    "t": [
+     3,
+     22
+    ],
+    "role": "body",
+    "note": "정면 토킹헤드, 말 속도에 맞춘 짧은 자막, 하드 컷"
+   },
+   {
+    "t": [
+     22,
+     26
+    ],
+    "role": "cta",
+    "note": "마무리 한마디"
+   }
+  ],
+  "caption": {
+   "size": 72,
+   "color": "#FFFFFF",
+   "stroke": "#000000",
+   "position": "lower-middle (y≈62%)"
+  },
+  "transitions": "hard cut",
+  "audio": {
+   "bpm": 104,
+   "loudness_mean_db": -16.6,
+   "note": "음량 일정, 저음 우세 -> BGM+목소리 믹스 추정"
+  }
+ },
+ "fb.awon": {
+  "_source": "fb.awon 릴스 3개 분석 (링크 1개 + 화면녹화 2개, 2026-12)",
+  "format": "미용사 본인 1인 토킹헤드, 정면 셀카 구도, 미용실 배경, 컷 거의 없는 원테이크",
+  "duration": "25~45초",
+  "hook": "첫 2초에 고객 말 인용/질문형",
+  "body": "자기 이야기/경험을 한 문장씩",
+  "cta": "부드러운 권유 ('저한테 머리 한번 꼭 받아보세요 💗' 같은 톤)",
+  "caption": {
+   "size": 64,
+   "color": "#FFFFFF",
+   "stroke": "#000000",
+   "position": "y≈62~68%",
+   "lines": 1,
+   "per_caption_sec": "1.5~2.5"
+  },
+  "music": {
+   "mood": "잔잔한 인디/어쿠스틱, 목소리 아래 낮게",
+   "bpm": "화면녹화는 소리 없음, 링크 영상은 104"
+  },
+  "tone": "차분하고 다정한 존댓말",
+  "best_input": "직접 찍은 토킹헤드 mp4 + 대본 → 자막/음악/컷만 스킬이 처리"
  }
 }
