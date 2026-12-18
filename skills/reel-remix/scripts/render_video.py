@@ -89,7 +89,7 @@ def make_clip(i, s, length, st, ff, tmp, base, fps):
     for k, line in enumerate(lines):
         line, lc = line_color(line, cs); ls = fit(size, line)
         tf = os.path.join(tmp, f"c{i}_{k}.txt"); open(tf, "w").write(clean(line))
-        a = f"min(1,max(0,(t-{0.15+k*0.14})/0.28))"
+        a = "1" if i == 0 else f"min(1,max(0,(t-{0.15+k*0.14})/0.28))"  # 훅은 첫 프레임부터 보이게
         y = f"{y0 + int(k*size*1.35)}+(1-{a})*50"
         # 그림자 → 본문 (부드러운 입체감)
         for off, col, al in [(8, "000000", cs["shadow"]), (0, lc, "1")]:
@@ -102,7 +102,7 @@ def make_clip(i, s, length, st, ff, tmp, base, fps):
     chain += title_filters(s.get("title", st.get("_title")), ff, tmp)
     chain += (["vignette=PI/5", "noise=alls=4:allf=t"] if not s.get("media") else []) + ["format=yuv420p"]
     out = f"{tmp}/s{i}.mp4"
-    run([FF,"-y","-loglevel","error",*pre,"-vf",",".join(chain),"-r",str(fps),"-an","-c:v","libx264","-crf","20","-preset","veryfast",out])
+    run([FF,"-y","-loglevel","error",*pre,"-vf",",".join(chain),"-r",str(fps),"-an","-c:v","libx264","-crf","16","-preset","veryfast",out])
     return out
 
 def render_onetake(cfg, st, base, tmp, ff, fps):
@@ -126,8 +126,10 @@ def render_onetake(cfg, st, base, tmp, ff, fps):
         d = float(c["duration"]); cs = CAP.get(c.get("cap", cfg.get("cap", "bold")), CAP["bold"])
         size = int(size0 * cs["scale"] * 0.85); cf = serif_font() if cs.get("serif") else ff
         text, lc = line_color(c.get("text", ""), cs); size = fit(size, text)
+        if not clean(text): t += d; continue  # 말 없는 구간
+
         tf = os.path.join(tmp, f"o{i}.txt"); open(tf, "w").write(clean(text))
-        a = f"min(1,(t-{t:.2f})/0.15)"; y = int(H * float(c.get("y", cfg.get("y", 0.66))))
+        a = "1" if t == 0 else f"min(1,(t-{t:.2f})/0.15)"; y = int(H * float(c.get("y", cfg.get("y", 0.66))))
         en = f"between(t,{t:.2f},{t+d:.2f})"
         for off, col, al in [(6, "000000", cs["shadow"]), (0, lc, "1")]:
             chain.append(f"drawtext=fontfile='{cf}':textfile='{tf}':fontsize={size}:fontcolor=0x{col}:alpha='{a}*{al}':enable='{en}':"
@@ -137,7 +139,7 @@ def render_onetake(cfg, st, base, tmp, ff, fps):
     fc.append(f"[{cur}]" + ",".join(chain) + "[vout]")
     out = f"{tmp}/joined.mp4"
     run([FF,"-y","-loglevel","error","-ss",str(t0),"-t",f"{t:.3f}","-i",m,*inputs,"-filter_complex",";".join(fc),
-         "-map","[vout]","-c:v","libx264","-crf","21","-preset","medium",out])
+         "-map","[vout]","-c:v","libx264","-crf","18","-preset","medium",out])
     return out, t
 
 def main(path):
@@ -151,7 +153,7 @@ def main(path):
     clips = [make_clip(i, s, d + (T if i < len(sc)-1 else 0), st, ff, tmp, base, fps) for i, (s, d) in enumerate(zip(sc, durs))]
     out = os.path.join(base, cfg.get("out", "out.mp4")); joined = f"{tmp}/joined.mp4"
     if len(clips) == 1:
-        run([FF,"-y","-loglevel","error","-i",clips[0],"-c:v","libx264","-crf","23","-pix_fmt","yuv420p",joined])
+        run([FF,"-y","-loglevel","error","-i",clips[0],"-c:v","libx264","-crf","18","-pix_fmt","yuv420p",joined])
     else:
         inp = sum([["-i", c] for c in clips], []); fc = []; prev = "0:v"; acc = 0.0
         for k in range(1, len(clips)):
@@ -163,8 +165,11 @@ def main(path):
             else:
                 fc.append(f"[{prev}][{k}:v]xfade=transition={tr}:duration={T}:offset={acc:.3f}[{lab}]")
             prev = lab
-        run([FF,"-y","-loglevel","error",*inp,"-filter_complex",";".join(fc),"-map",f"[{prev}]","-c:v","libx264","-crf","23","-preset","medium","-pix_fmt","yuv420p","-movflags","+faststart",joined])
+        run([FF,"-y","-loglevel","error",*inp,"-filter_complex",";".join(fc),"-map",f"[{prev}]","-c:v","libx264","-crf","18","-preset","medium","-pix_fmt","yuv420p",joined])
     return finish(cfg, base, joined, total)
+
+LN = "loudnorm=I=-14:TP=-1.5:LRA=11"  # 릴스 기준 음량(-14 LUFS)으로 맞추기
+FS = ["-movflags", "+faststart"]
 
 def finish(cfg, base, joined, total):
     out = os.path.join(base, cfg.get("out", "out.mp4"))
@@ -172,7 +177,7 @@ def finish(cfg, base, joined, total):
     if cfg.get("base_media") and cfg.get("keep_voice", True) and not a:
         # 원본 목소리 유지
         m = os.path.join(base, cfg["base_media"])
-        run([FF,"-y","-loglevel","error","-i",joined,"-ss",str(cfg.get("start",0)),"-i",m,"-map","0:v","-map","1:a?","-t",f"{total:.3f}","-c:v","copy","-c:a","aac",out])
+        run([FF,"-y","-loglevel","error","-i",joined,"-ss",str(cfg.get("start",0)),"-i",m,"-map","0:v","-map","1:a?","-t",f"{total:.3f}","-c:v","copy","-af",LN,"-c:a","aac","-ar","48000",*FS,out])
         print("rendered", out); return
     if a and os.path.exists(os.path.join(base, a)):
         ap = os.path.join(base, a); af = f"volume={cfg.get('audio_volume',0.35)},afade=t=in:d=0.5,afade=t=out:st={max(total-1.2,0)}:d=1.2"
@@ -180,13 +185,13 @@ def finish(cfg, base, joined, total):
         vp = os.path.join(base, vo) if vo else None
         if vp and not subprocess.run(["ffprobe","-v","error","-select_streams","a","-show_entries","stream=index","-of","csv=p=0",vp],capture_output=True,text=True).stdout.strip(): vp = None
         if vp and os.path.exists(vp):
-            fc = f"[1:a]{af}[m];[2:a]apad,asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8[d];[d][v2]amix=inputs=2:normalize=0[a]"
-            cmd = [FF,"-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",ap,"-i",vp,"-filter_complex",fc,"-map","0:v","-map","[a]","-t",f"{total:.3f}","-c:v","copy","-c:a","aac",out]
+            fc = f"[1:a]{af}[m];[2:a]apad,asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8[d];[d][v2]amix=inputs=2:normalize=0,{LN}[a]"
+            cmd = [FF,"-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",ap,"-i",vp,"-filter_complex",fc,"-map","0:v","-map","[a]","-t",f"{total:.3f}","-c:v","copy","-c:a","aac","-ar","48000",*FS,out]
         else:
-            cmd = [FF,"-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",ap,"-af",af,"-t",f"{total:.3f}","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac",out]
+            cmd = [FF,"-y","-loglevel","error","-i",joined,"-stream_loop","-1","-i",ap,"-af",f"{af},{LN}","-t",f"{total:.3f}","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-ar","48000",*FS,out]
         run(cmd)
     else:
-        os.replace(joined, out)
+        run([FF,"-y","-loglevel","error","-i",joined,"-c","copy",*FS,out])
     print("rendered", out)
 
 if __name__ == "__main__": main(sys.argv[1])

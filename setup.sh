@@ -21,4 +21,12 @@ fi
 if need brew; then need yt-dlp || brew install yt-dlp; need gallery-dl || brew install gallery-dl
 else need yt-dlp || pip3 install --user -q yt-dlp; need gallery-dl || pip3 install --user -q gallery-dl; fi
 python3 -c "import librosa" 2>/dev/null || pip3 install --user -q librosa || echo "librosa 설치 실패 → 음악 빠르기(BPM) 분석만 건너뛰어요"
+# 말과 맞는 자동 자막용 음성 인식 (실패해도 계속)
+if ! command -v mlx_whisper >/dev/null && ! command -v whisper >/dev/null; then
+  need pipx || { need brew && brew install pipx; } || { need apt-get && sudo apt-get install -y pipx; } || true
+  if [ "$(uname -m)" = "arm64" ] && [ "$(uname)" = "Darwin" ]; then pipx install mlx-whisper || true
+  else pipx install openai-whisper || true; fi
+  command -v mlx_whisper >/dev/null || command -v whisper >/dev/null || command -v ~/.local/bin/mlx_whisper >/dev/null || command -v ~/.local/bin/whisper >/dev/null \
+    || echo "음성 인식 설치 실패 → 자동 자막 없이 직접 자막 시간을 적어야 해요"
+fi
 echo "준비 끝!"
