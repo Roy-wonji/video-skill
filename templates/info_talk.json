@@ -1,0 +1,54 @@
+{
+ "_설명": "정보형 팁 (preset: fb.awon-info). 정면 토킹헤드 원테이크 + 상단 고정 제목 + 예시 사진(pip). clips/talk.mp4, pics/ 에 예시 사진.",
+ "out": "out.mp4",
+ "base_media": "clips/talk.mp4",
+ "title": "옆머리 다 쳐내면 얼굴 더 커 보여요",
+ "cap": "bold",
+ "y": 0.64,
+ "audio": "",
+ "audio_volume": 0.12,
+ "captions": [
+  {
+   "text": "옆머리 시원하게 다 쳐 달라고 하시는 분들",
+   "duration": 2.0
+  },
+  {
+   "text": "생각보다 정말 많아요",
+   "duration": 2.0
+  },
+  {
+   "text": "근데 얼굴이 동그랗거나 광대가 있으면",
+   "duration": 2.0
+  },
+  {
+   "text": "오히려 얼굴이 더 넓어 보여요",
+   "duration": 2.2,
+   "pip": "pics/example1.jpg"
+  },
+  {
+   "text": "이유는 간단해요",
+   "duration": 2.0
+  },
+  {
+   "text": "옆선이 없어지면 시선이 광대로 가거든요",
+   "duration": 2.4,
+   "pip": "pics/example2.jpg"
+  },
+  {
+   "text": "그래서 저는 관자놀이 쪽은 남겨 두고",
+   "duration": 2.0
+  },
+  {
+   "text": "뒤쪽만 가볍게 정리해요",
+   "duration": 2.0
+  },
+  {
+   "text": "내 얼굴에 맞는 길이가 궁금하면",
+   "duration": 2.0
+  },
+  {
+   "text": "편하게 상담받아 보세요 ♥",
+   "duration": 2.0
+  }
+ ]
+}

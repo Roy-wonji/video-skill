@@ -16,7 +16,7 @@ ffmpeg -hide_banner -i "$OUT/ref.mp4" -vf "select='gt(scene,0.3)',showinfo" -an 
   | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > "$OUT/scenes.txt" || true
 # representative frames: first + each cut, fallback every 2s
 if [[ -s "$OUT/scenes.txt" ]]; then
-  ffmpeg -y -loglevel error -i "$OUT/ref.mp4" -vf "select='eq(n,0)+gt(scene,0.3)',scale=540:-2" -vsync vfr "$OUT/frames/f_%03d.jpg"
+  ffmpeg -y -loglevel error -i "$OUT/ref.mp4" -vf "select='eq(n,0)+gt(scene,0.3)',scale=540:-2" -fps_mode vfr "$OUT/frames/f_%03d.jpg"
 else
   ffmpeg -y -loglevel error -i "$OUT/ref.mp4" -vf "fps=0.5,scale=540:-2" "$OUT/frames/f_%03d.jpg"
 fi

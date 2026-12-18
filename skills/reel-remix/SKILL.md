@@ -35,9 +35,12 @@ bash scripts/analyze_reel.sh <URL_or_file> <workdir>
 
 ### 2-b. 계정 단위 일괄 분석
 ```bash
-bash scripts/fetch_profile.sh <username> <outdir> [cookies.txt]
+bash scripts/fetch_profile.sh <username> <outdir> <로그인 브라우저: chrome|safari|Dia|Arc…|cookies.txt> [개수=30]
 ```
-여러 릴스의 공통 패턴(길이, 훅 문형, 자막 위치)을 모아 `style.json`을 만든다. 비로그인은 429가 나므로 로그인 쿠키 파일을 쓴다. 프리셋은 `style_presets.json` 참고.
+- 인스타는 비로그인 계정 조회를 막는다(yt-dlp도 계정 페이지 미지원) → gallery-dl + 사용자가 **로그인해 둔 브라우저**의 쿠키를 쓴다. 쿠키는 이 용도로만 쓰고 작업 후 지운다.
+- Dia/Arc 같은 Chromium 계열은 `scripts/export_cookies.py`가 instagram.com 쿠키만 꺼낸다(키체인 허용 창 → "허용").
+- 결과: `reels/*.mp4` + `*.mp4.json`(게시글·좋아요·날짜), `analysis_<id>/`, `summary.tsv`(한눈에 보기).
+- 릴스를 **유형별로 나눠**(게시글 첫 줄·컷 수로 구분) 유형마다 길이/컷 간격/훅 문형/자막 위치를 집계해 프리셋으로 만든다. 프레임은 `ffmpeg -vf fps=0.5,scale=180:-2,tile=8x3`로 한 장 시트를 만들어 Read로 확인.
 
 ### 3. 스타일 시트 작성 (`<workdir>/style.json`)
 분석 결과를 아래 형태로 정리하고 사용자에게 한 번 보여 준다.
@@ -77,16 +80,22 @@ ffmpeg만으로 렌더(이미지 켄번스 줌, 배경색, 자막 번인, BGM �
 - 문제 있으면 scenes.json 수정 후 재렌더. 결과 경로를 사용자에게 전달.
 
 ## 템플릿 (templates/)
-`story_customer.json`, `story_values.json`(원테이크+자막), `consult_process.json`, `before_after.json`(여러 클립), `tips_motion.json`(촬영 없이). 사용자의 클립을 `clips/`에 넣고 파일명·자막·길이만 바꿔 렌더.
-이모지는 영상 자막에서 자동으로 빠지고 하트류는 ♥로 바뀐다.
+`story_customer.json`, `story_values.json`(원테이크+자막), `consult_process.json`, `before_after.json`(여러 클립), `tips_motion.json`(촬영 없이),
+`info_talk.json`(원테이크+상단 고정 제목+예시 사진), `tip_demo.json`(빠른 컷 팁), `tutorial_steps.json`(제목 카드+단계 자막), `recruit.json`(모델 모집). 사용자의 클립을 `clips/`에 넣고 파일명·자막·길이만 바꿔 렌더.
+이모지는 영상 자막에서 자동으로 빠지고 하트류는 ♥로 바뀐다. 긴 줄은 화면 폭에 맞게 글자 크기가 자동으로 줄어든다.
+렌더 옵션: `title`(원테이크/장면 상단 고정 제목), `captions[].pip`(그 자막 동안 왼쪽 아래 예시 사진), `cap:"title"`(큰 제목 카드), `*`로 시작하는 줄 = 노랑 강조.
 
 대본이 필요하면 `templates/scripts_examples.md`의 A~D 형식을 따라 사용자 상황에 맞게 새로 쓴다(레퍼런스 문장 복사 금지).
-렌더 전 `setup.sh`로 ffmpeg·한글 글꼴(나눔고딕/명조)을 준비한다.
+렌더 전 `setup.sh`로 ffmpeg·한글 글꼴(나눔고딕/명조)을 준비한다. Mac brew 기본 `ffmpeg`엔 자막 기능(drawtext)이 없어 `ffmpeg-full`을 쓴다(렌더러가 자동 선택).
 
 ## 프리셋 고르기
 - `fb.awon`: 디자이너 본인 토킹헤드 스토리텔링
 - `fb.awon-process`: 상담 → 시술 과정 설명 → 결과 공개 (결과를 맨 앞에 1~2초 먼저 보여주고 루프)
 - `before-after`: 손님 비포/애프터 변신 (대화 훅 → 하드 컷 → 자막 없는 애프터 공개)
+- `fb.awon-info`: 📢 정보형 팁 토킹헤드 (상단 고정 제목 + 예시 사진)
+- `fb.awon-tipdemo`: 팁 문장을 시술 클로즈업 빠른 컷에 얹기 (~20초)
+- `fb.awon-tutorial`: 집에서 따라하기 (제목 카드 + 단계 자막, 말 없음)
+- `fb.awon-recruit`: 모델 모집 (계정에서 반응이 가장 큰 유형)
 - `talking-head-caption`: 일반 토킹헤드
 사용자가 비포/애프터 클립을 주면 `media`로 순서대로 넣고, 애프터 구간은 `text`를 비운다.
 

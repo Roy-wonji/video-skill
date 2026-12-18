@@ -1,0 +1,54 @@
+{
+ "_설명": "팁+시연 (preset: fb.awon-tipdemo). 17~23초, 빠른 컷. clips/ 에 손님 정면·시술 클로즈업·결과 영상.",
+ "out": "out.mp4",
+ "transition": "cut",
+ "scenes": [
+  {
+   "media": "clips/before.mp4",
+   "duration": 2.0,
+   "text": "남자들이 제일 많이 하는 고민",
+   "y": 0.62
+  },
+  {
+   "media": "clips/cut1.mp4",
+   "duration": 1.8,
+   "text": "뒷머리는 짧게 정리하고",
+   "y": 0.62
+  },
+  {
+   "media": "clips/cut2.mp4",
+   "duration": 1.8,
+   "text": "관자놀이 길이는 살려 주고",
+   "y": 0.62
+  },
+  {
+   "media": "clips/cut3.mp4",
+   "duration": 1.8,
+   "text": "뜨는 옆머리는 차분하게 눌러 주고",
+   "y": 0.62
+  },
+  {
+   "media": "clips/cut4.mp4",
+   "duration": 1.8,
+   "text": "윗머리는 볼륨만 살짝",
+   "y": 0.62
+  },
+  {
+   "media": "clips/result.mp4",
+   "duration": 2.2,
+   "text": "단정한 커스텀 디자인 완성 ♥",
+   "y": 0.62
+  },
+  {
+   "media": "clips/result.mp4",
+   "start": 2.2,
+   "duration": 4.0,
+   "text": ""
+  },
+  {
+   "media": "clips/result_tilt.mp4",
+   "duration": 3.0,
+   "text": ""
+  }
+ ]
+}

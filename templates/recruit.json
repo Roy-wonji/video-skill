@@ -1,0 +1,59 @@
+{
+ "_설명": "모델 모집 (preset: fb.awon-recruit). 원테이크 토킹헤드. 대상 단어만 '*'로 노랑 강조. 조건·혜택은 실제 내용으로 바꾸세요.",
+ "out": "out.mp4",
+ "base_media": "clips/talk.mp4",
+ "cap": "bold",
+ "y": 0.62,
+ "audio": "",
+ "audio_volume": 0.12,
+ "captions": [
+  {
+   "text": "머리만 바꿔도 첫인상이 달라질까요?",
+   "duration": 2.0
+  },
+  {
+   "text": "이번에 변신 프로젝트를 시작해요",
+   "duration": 2.0
+  },
+  {
+   "text": "메뉴는 딱 하나예요",
+   "duration": 2.0
+  },
+  {
+   "text": "\" 알아서 해 주세요 \"",
+   "duration": 2.0
+  },
+  {
+   "text": "커트부터 펌, 스타일링까지",
+   "duration": 2.0
+  },
+  {
+   "text": "가장 잘 어울리는 머리로 바꿔 드려요",
+   "duration": 2.0
+  },
+  {
+   "text": "*소개팅 앞두신 분",
+   "duration": 2.0
+  },
+  {
+   "text": "*이미지 변신이 필요한 분",
+   "duration": 2.0
+  },
+  {
+   "text": "늘 같은 머리가 지겨운 분 모두 좋아요",
+   "duration": 2.0
+  },
+  {
+   "text": "촬영 가능한 요일만 맞으면 돼요",
+   "duration": 2.0
+  },
+  {
+   "text": "머리 사진이랑 연락처를 DM으로",
+   "duration": 2.0
+  },
+  {
+   "text": "아니면 프로필 링크로 신청해 주세요",
+   "duration": 2.0
+  }
+ ]
+}
